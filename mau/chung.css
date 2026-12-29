@@ -1,0 +1,64 @@
+/* Giao diện dùng chung cho các mẫu */
+:root { --blue: #0b3f8f; --navy: #082a61; --gold: #e3bd6b; --cyan: #35c8f5; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #dfe6ef; color: #14233c; font-family: Arial, sans-serif; }
+body.full { overflow: hidden; }
+button, .btn { font: inherit; font-size: 14px; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 6px; background: #fff; color: var(--navy); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+button:hover, .btn:hover { background: #e6eefb; }
+.primary { background: var(--blue); color: #fff; }
+.primary:hover { background: #14519f; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#scene.clickable { cursor: pointer; }
+#scene.dragging { cursor: grabbing; }
+#scene:focus-visible { outline-offset: -3px; }
+.bar { position: fixed; z-index: 5; top: 12px; left: 12px; right: 12px; display: flex; gap: 8px; pointer-events: none; }
+.bar > * { pointer-events: auto; box-shadow: 0 1px 6px #082a6140; }
+#toggle { margin-left: auto; }
+#list { position: fixed; z-index: 5; top: 64px; right: 12px; width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 80px); overflow: auto; margin: 0; padding: 6px; list-style: none; background: #fff; border-radius: 8px; box-shadow: 0 4px 20px #082a6140; }
+#list button { width: 100%; justify-content: flex-start; text-align: left; gap: 12px; line-height: 1.35; }
+#list b { min-width: 20px; color: var(--blue); }
+#list img { flex: none; width: 64px; height: 36px; object-fit: contain; }
+#hint { position: fixed; z-index: 4; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); margin: 0; padding: 10px 16px; border-radius: 6px; background: #082a61e6; color: #fff; font-size: 14px; line-height: 1.5; text-align: center; pointer-events: none; transition: opacity .4s; }
+#hint.off { opacity: 0; }
+dialog { width: min(1000px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 8px; color: inherit; overflow: auto; }
+dialog::backdrop { background: #04122bcc; }
+.detail { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.detail > a { display: block; background: #eef2f8; }
+.detail img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 24px); object-fit: contain; }
+.info { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.info p { margin: 0; font-size: 14px; line-height: 1.5; color: #48597a; }
+.info h2 { margin: 0; font-size: 21px; line-height: 1.4; text-wrap: balance; }
+.info .btn { border: 1px solid var(--blue); }
+#logo, #k-logo { width: auto; height: auto; max-width: 200px; max-height: 72px; align-self: flex-start; object-fit: contain; }
+.row { display: flex; gap: 8px; margin-top: auto; padding-top: 12px; }
+.row button { flex: 1; background: #eef2f8; }
+#k-logo { display: block; margin-bottom: 12px; }
+/* Catalogue: hai trang sách mở */
+#catalogue { width: min(1080px, calc(100vw - 24px)); background: #fff; }
+.book { display: grid; grid-template-columns: 1fr 1fr; perspective: 2000px; }
+.leaf { padding: 26px 32px; background: linear-gradient(to left, #dfe4ec, #fff 9%); }
+.leaf + .leaf { background: linear-gradient(to right, #dfe4ec, #fff 9%); }
+#catalogue[open] .leaf:first-child { transform-origin: right; animation: open-leaf .6s ease-out; }
+@keyframes open-leaf { from { transform: rotateY(85deg); } }
+.leaf h2 { margin: 0 0 4px; font-size: 24px; line-height: 1.35; color: var(--blue); }
+.leaf h3 { margin: 16px 0 6px; font-size: 16px; color: var(--blue); }
+.leaf + .leaf h3 { margin-top: 0; }
+.leaf p, .leaf li { margin: 0 0 4px; font-size: 15px; line-height: 1.5; }
+.leaf ul { margin: 0; padding-left: 20px; }
+.leaf a { color: var(--blue); }
+#k-slogan { font-style: italic; color: #48597a; }
+#k-photos { display: grid; gap: 12px; }
+#k-photos img { display: block; width: 100%; height: auto; border-radius: 4px; }
+#k-close { position: sticky; bottom: 0; width: 100%; border-radius: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .bar > * { padding: 10px 12px; }
+  .detail, .book { grid-template-columns: 1fr; }
+  .leaf, .leaf + .leaf { padding: 20px 16px; background: #fff; }
+  .detail img { max-height: 52dvh; }
+  .info { padding: 16px; }
+  .info h2 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
