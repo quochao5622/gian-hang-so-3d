@@ -332,7 +332,7 @@ export const CATALOGUES = [
 ];
 const photo = n => link(`trung-bay-3d/san-pham-${n}.webp`);
 export const coverPhoto = i => CATALOGUES[i].photos.length ? photo(CATALOGUES[i].photos[0]) : image(i);
-export const TITLE = 'KHÔNG GIAN TRƯNG BÀY SỐ, TÀI LIỆU SỐ SẢN PHẨM CÔNG NGHIỆP CHỦ LỰC VÀ NHÓM SẢN PHẨM CÔNG NGHIỆP TIỀM NĂNG THÀNH PHỐ HỒ CHÍ MINH';
+export const TITLE = 'KHÔNG GIAN TRƯNG BÀY SỐ, TÀI LIỆU SỐ SẢN PHẨM CÔNG NGHIỆP CHỦ LỰC VÀ NHÓM SẢN PHẨM CÔNG NGHIỆP TIỀM NĂNG\nTHÀNH PHỐ HỒ CHÍ MINH';
 
 const root = new URL('..', import.meta.url);
 export const link = path => new URL(path, root).href;
@@ -453,21 +453,21 @@ export async function loadBooths(T) {
   const loader = new T.TextureLoader();
   return (await Promise.all(BOOTHS.map((_, i) => loader.loadAsync(image(i))))).map(t => asColor(T, t));
 }
-// Bảng chữ, tự giảm cỡ chữ đến khi vừa khung.
+// Bảng chữ, tự giảm cỡ chữ đến khi vừa khung. Ký tự \n trong text là chỗ bắt buộc xuống dòng.
 export function textTexture(T, text, w, h, size, color, background, balance = false) {
   const c = document.createElement('canvas'), g = c.getContext('2d');
   c.width = w; c.height = h;
   g.fillStyle = background; g.fillRect(0, 0, w, h);
   let lines, s = size;
-  const wrap = max => {
+  const wrap = max => text.split('\n').flatMap(part => {
     const out = [''];
-    for (const word of text.split(' ')) {
+    for (const word of part.split(' ')) {
       const next = `${out.at(-1)} ${word}`.trim();
       if (g.measureText(next).width > max && out.at(-1)) out.push(word);
       else out[out.length - 1] = next;
     }
     return out;
-  };
+  });
   for (; s > 12; s -= 2) {
     g.font = `bold ${s}px Arial, sans-serif`;
     lines = wrap(w * 0.9);

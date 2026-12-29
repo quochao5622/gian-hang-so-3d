@@ -45,7 +45,7 @@ dialog::backdrop { background: #04122bcc; }
 .leaf h2 { margin: 0 0 4px; font-size: 24px; line-height: 1.35; color: var(--blue); }
 .leaf h3 { margin: 16px 0 6px; font-size: 16px; color: var(--blue); }
 .leaf + .leaf h3 { margin-top: 0; }
-.leaf p, .leaf li { margin: 0 0 4px; font-size: 15px; line-height: 1.5; }
+.leaf p, .leaf li { margin: 0 0 4px; font-size: 15px; line-height: 1.5; text-align: justify; }
 .leaf ul { margin: 0; padding-left: 20px; }
 .leaf a { color: var(--blue); }
 #k-slogan { font-style: italic; color: #48597a; }

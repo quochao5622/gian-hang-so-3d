@@ -153,7 +153,7 @@
       });
       const sealMaps = seals.map(t => new T.MeshBasicMaterial({ map: asColor(T, t) }));
       const lamp = new T.MeshBasicMaterial({ color: '#ffffff' });
-      const titleTexture = textTexture(T, TITLE, 2048, 400, 92, '#ffffff', '#0b3f8f');
+      const titleTexture = textTexture(T, TITLE, 2048, 400, 92, '#ffffff', '#0b3f8f', true);
       // Một khối bảng quay mặt theo ry, tâm ở (x, y, z). width là bề ngang bảng.
       function hang(width, height, x, y, z, ry, seal) {
         const group = new T.Group();
