@@ -118,10 +118,10 @@ export const BOOTHS = [
     },
     en: {
       draft: true,
-      name: 'Southern Rubber Industry Joint Stock Company (CASUMINA)',
+      name: 'The Southern Rubber Industry Joint Stock Company (CASUMINA)',
       product: 'Tyres',
       catalogue: {
-        name: 'Southern Rubber Industry Joint Stock Company (CASUMINA)',
+        name: 'The Southern Rubber Industry Joint Stock Company (CASUMINA)',
         slogan: 'Your trusted companion on the road',
         about: 'Southern Rubber Industry Joint Stock Company – CASUMINA – was founded in the first years after the liberation of the country (19 April 1976). It is a leading tyre and tube manufacturer in Vietnam and a leader of the rubber industry. With dedicated and increasingly young leadership and a creative, highly skilled workforce, CASUMINA has set out a clear vision: "To become the leading tyre manufacturer in Southeast Asia".',
         heading: 'Products and business areas',
@@ -198,10 +198,10 @@ export const BOOTHS = [
     },
     en: {
       draft: true,
-      name: 'HONG KY',
+      name: 'Hong Ky Co., Ltd',
       product: 'Welding machines, drilling machines, electric motors',
       catalogue: {
-        name: 'HONG KY',
+        name: 'Hong Ky Co., Ltd',
         slogan: 'Vietnam’s leading brand of machinery & welding machines',
         about: 'Hong Ky Mechanical is the largest specialised manufacturer in Vietnam of welding transformers, TIG/MIG/INVERTER electronic welding machines, plasma cutters, electric motors, drilling machines, woodworking machines, steel processing machines and abrasives. With more than 35 years of manufacturing and nationwide distribution, we have invested in high-precision CNC machining technology to markedly improve product quality. Hong Ky is proud to be the first and only company in Vietnam to have successfully designed and built inverter welding machines, TIG and MIG welding machines and plasma cutters.',
         heading: 'Product range',
@@ -240,10 +240,10 @@ export const BOOTHS = [
     },
     en: {
       draft: true,
-      name: 'Dai Tam Long Manufacturing Trading and Service Co., Ltd',
+      name: 'Dai Tam Long Manufacturing Trading & Service Co., Ltd',
       product: 'Powder coating lines',
       catalogue: {
-        name: 'Dai Tam Long Manufacturing Trading and Service Co., Ltd',
+        name: 'Dai Tam Long Manufacturing Trading & Service Co., Ltd',
         slogan: 'GOLD LINE',
         about: 'Dai Tam Long is a leading company in the consulting, design, manufacture, supply and installation of powder coating lines in Vietnam, with the motto "Customer satisfaction is our success". The GOLD LINE brand has become a trusted partner of investors in Vietnam and abroad. Its production process meets international standards and applies ISO 9001:2015 and ISO 14001:2015.',
         heading: 'Products and services',
@@ -420,10 +420,10 @@ export const BOOTHS = [
     },
     en: {
       draft: true,
-      name: 'Cat Van Loi Industrial Electrical Equipment Manufacturing Joint Stock Company',
+      name: 'CAT VAN LOI JSC',
       product: 'Steel electrical conduits, mechanical and electrical (M&E) supplies',
       catalogue: {
-        name: 'Cat Van Loi Industrial Electrical Equipment Manufacturing Joint Stock Company',
+        name: 'CAT VAN LOI JSC',
         about: 'Cat Van Loi Joint Stock Company (CAT VAN LOI JSC) was founded in 2007 to manufacture steel electrical conduits, flexible metal conduits & fittings, and mechanical and electrical (M&E) supplies for buildings and industrial plants. The factory covers 15,000 m² with a capacity of more than 8,000 tonnes per year and is certified to the ISO 9001:2015 Quality Management System.',
         heading: 'Products and capabilities',
         points: [
@@ -540,10 +540,10 @@ export const BOOTHS = [
     },
     en: {
       draft: true,
-      name: 'Dien Quang Group Joint Stock Company',
+      name: 'Dien Quang Lighting Joint Stock Company',
       product: 'Lighting, electrical equipment, smart products',
       catalogue: {
-        name: 'Dien Quang Group Joint Stock Company',
+        name: 'Dien Quang Lighting Joint Stock Company',
         about: 'Founded in 1973, Dien Quang is today a leading technology company providing products, services and solutions in lighting, electrical equipment and smart control. Its products are available in 63 provinces and cities across Vietnam and are exported to more than 30 countries and territories.',
         heading: '5 product groups',
         points: [
@@ -581,15 +581,15 @@ export const BOOTHS = [
     },
     en: {
       draft: true,
-      name: 'DAPHACO',
+      name: 'DAPHACO Electric Cable Corporation',
       product: 'DAPHACO and LION electric wires and cables',
       catalogue: {
-        name: 'DAPHACO',
+        name: 'DAPHACO Electric Cable Corporation',
         slogan: 'The DAPHACO & LION brands',
         about: 'Founded in 1999, DAPHACO specialises in manufacturing electric wires and cables for the domestic market and for export. It is one of the leading professional manufacturers in Vietnam of electric cables under the DAPHACO and LION brands (100% pure copper), with a distribution network of more than 200 dealers.',
         heading: 'Product range',
         points: [
-          'Household electric wires.',
+          'Building wires.',
           'Low-voltage power cables.',
           'Flame-retardant cables, fire-resistant cables.',
           'Service entrance cables, control cables.',
@@ -622,10 +622,10 @@ export const BOOTHS = [
     },
     en: {
       draft: true,
-      name: 'THIEN NAM ELEVATOR',
+      name: 'Thien Nam Elevator Joint Stock Corporation',
       product: 'Passenger, home and freight elevators',
       catalogue: {
-        name: 'THIEN NAM ELEVATOR',
+        name: 'Thien Nam Elevator Joint Stock Corporation',
         about: 'Thien Nam Elevator was founded in 1994. After only a few years in operation, Thien Nam has continuously led the country in production scale, product quality and service development. The Đức Hòa factory (Long An) has a capacity of up to 1,000 elevators per year, and the network has more than 23 branches and representative offices nationwide.',
         heading: 'Main product lines',
         points: [
@@ -700,10 +700,10 @@ export const BOOTHS = [
     },
     en: {
       draft: true,
-      name: 'LIKSIN',
+      name: 'LIKSIN Industry - Printing - Packaging Corporation - One Member Limited',
       product: 'Printing and packaging',
       catalogue: {
-        name: 'LIKSIN',
+        name: 'LIKSIN Industry - Printing - Packaging Corporation - One Member Limited',
         about: 'LIKSIN is a team with a shared vision and mission: to provide complete printing and packaging solutions with high-quality products and the best service for customers. Founded in 1978 and with more than 40 years of experience, LIKSIN is a leading printing and packaging manufacturer in Vietnam.',
         heading: 'Product range',
         points: [
