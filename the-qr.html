@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Thẻ QR để quầy</title>
+  <link rel="stylesheet" href="mau/chung.css?v=3">
+  <!-- Thẻ A6 để quầy. Mở trang này rồi in ra PDF, mỗi thẻ một trang.
+       ?goc=https://ten-mien/duong-dan/  xuất đủ thẻ với tên miền thật.
+       Không có goc: chỉ ra một thẻ mẫu có chữ BẢN MẪU. ?gian=ten-gian: chỉ in một gian. -->
+  <style>
+    @page { size: 105mm 148mm; margin: 0; }
+    body { background: #d9dce3; }
+    main { display: flex; flex-wrap: wrap; justify-content: center; gap: 8mm; padding: 8mm; }
+    .card { position: relative; width: 105mm; height: 148mm; padding: 11mm 10mm 9mm; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; background: linear-gradient(#0c1a3b, #1a3165); color: var(--ivory); print-color-adjust: exact; -webkit-print-color-adjust: exact; break-after: page; }
+    .card::before { content: ""; position: absolute; inset: 4mm; border: .4mm solid var(--gold); }
+    .card > * { position: relative; }
+    .logo { display: grid; place-items: center; width: 46mm; height: 20mm; padding: 2.5mm 4mm; border-radius: 1mm; background: #fff; }
+    .logo img { max-width: 100%; max-height: 15mm; }
+    .card h1 { display: grid; place-items: center; flex: 1; margin: 2mm 0; font: 600 13pt/1.32 var(--serif); text-wrap: balance; }
+    .qr { width: 56mm; height: 56mm; background: #fff; border-radius: 1mm; }
+    .qr svg { display: block; width: 100%; height: 100%; }
+    .card p { margin: 4mm 0 0; font-weight: 600; font-size: 11pt; line-height: 1.4; color: var(--gold); }
+    .card small { display: block; font-weight: 400; font-size: 8.5pt; color: #c6cede; }
+    .sample { position: absolute; top: 7mm; right: -13mm; width: 48mm; padding: 1.2mm 0; transform: rotate(45deg); background: #b3261e; color: #fff; font-size: 8pt; font-weight: 600; }
+    @media print { body { background: none; } main { display: block; padding: 0; } }
+  </style>
+</head>
+<body>
+  <main></main>
+  <script type="module">
+    import { BOOTHS } from './mau/doanh-nghiep.js?v=3';
+    import { qrcode } from './dist/qr/qrcode.js';
+    const params = new URLSearchParams(location.search), base = params.get('goc'), only = params.get('gian');
+    const list = BOOTHS.filter(b => b.catalogue && (only ? b.id === only : base || b.id === 'hong-ky'));
+    for (const b of list) {
+      const url = new URL(base ?? './', location.href);
+      url.searchParams.set('gian', b.id);
+      url.searchParams.set('tu', 'qr'); // để sau này đếm được lượt vào từ QR
+      const code = qrcode(0, 'M');
+      code.addData(url.href);
+      code.make();
+      const card = document.createElement('section');
+      card.className = 'card';
+      card.innerHTML = `<div class="logo"><img src="trung-bay-3d/logo/${b.img}.webp?v=2" alt=""></div><h1></h1>
+        <div class="qr">${code.createSvgTag({ scalable: true, margin: 4 * 2, cellSize: 2 })}</div>
+        <p>Quét để xem catalogue<small>Scan to view the catalogue</small></p>${base ? '' : '<span class="sample">BẢN MẪU</span>'}`;
+      card.querySelector('h1').textContent = b.name;
+      card.dataset.url = url.href;
+      document.querySelector('main').append(card);
+    }
+  </script>
+</body>
+</html>

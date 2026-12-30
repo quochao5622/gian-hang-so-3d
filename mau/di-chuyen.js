@@ -1,5 +1,5 @@
 // Điều khiển sảnh: đi lại, bấm chọn, màn đèn bật dần và vòng lặp vẽ.
-import { $, ui, dialog, catalogue, hint, showBooth, showCatalogue, toggleList, loadFonts } from './chung.js';
+import { $, ui, dialog, catalogue, hint, showBooth, showCatalogue, toggleList, loadFonts, linked } from './chung.js';
 import { entered, ready, skipped } from './mo-dau.js';
 import { createTour } from './tham-quan.js';
 import { buildHall, WALL_X, DEPTH, HALF, FRONT, BACK, ROW } from './sanh.js';
@@ -88,15 +88,19 @@ export async function start(T) {
     show = null;
     inside = true;
     light(SHOW);
-    hint(matchMedia('(pointer: coarse)').matches
-      ? 'Chạm sàn để đi, kéo để xoay, chạm gian hàng để xem.'
-      : 'Bấm vào sàn hoặc dùng W A S D để đi, kéo chuột để xoay, bấm vào gian hàng để xem.');
+    hint(matchMedia('(pointer: coarse)').matches ? 'helpTouch' : 'helpMouse');
   }
   light(0);
   entered.then(() => {
+    if (linked >= 0) { // liên kết tới một gian: đứng sẵn trước gian đang mở
+      endShow();
+      goToBooth(ui.current);
+      walk.time = 0;
+      return;
+    }
     if (skipped || still()) return endShow();
     show = { t: 0 };
-    hint('Bấm lần nữa để bỏ qua.');
+    hint('skip');
   });
 
   // ---------- Chuột, chạm và bàn phím ----------

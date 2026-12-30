@@ -1,0 +1,69 @@
+// Chữ trên giao diện, tiếng Việt và tiếng Anh. Nội dung doanh nghiệp nằm ở doanh-nghiep.js.
+// Trong HTML: data-t="khóa" thay chữ, data-t-label="khóa" thay aria-label, data-t-title="khóa" thay title.
+const WORDS = {
+  tour: ['Tham quan tự động', 'Guided tour'],
+  list: ['Danh sách gian hàng', 'Exhibitors'],
+  fullscreen: ['Toàn màn hình', 'Full screen'],
+  exitFullscreen: ['Thu nhỏ', 'Exit full screen'],
+  controls: ['Điều khiển', 'Controls'],
+  toLang: ['Switch to English', 'Chuyển sang tiếng Việt'],
+  scene: ['Phòng trưng bày 3D. Dùng phím mũi tên hoặc W A S D để đi lại, hoặc mở Danh sách gian hàng.', '3D showroom. Use the arrow keys or W A S D to move around, or open Exhibitors.'],
+  original: ['Mở ảnh gốc', 'Open original image'],
+  larger: ['Mở ảnh lớn', 'Open larger image'],
+  openCatalogue: ['Mở catalogue', 'Open catalogue'],
+  closeCatalogue: ['Đóng catalogue', 'Close catalogue'],
+  share: ['Chia sẻ gian này', 'Share this booth'],
+  copied: ['Đã sao chép liên kết', 'Link copied'],
+  copyThis: ['Sao chép liên kết này:', 'Copy this link:'],
+  call: ['Gọi', 'Call'],
+  email: ['Email', 'Email'],
+  website: ['Website', 'Website'],
+  prev: ['Gian trước', 'Previous'],
+  next: ['Gian sau', 'Next'],
+  close: ['Đóng', 'Close'],
+  booth: ['Gian {0} / {1}', 'Booth {0} of {1}'],
+  backdrop: ['Backdrop gian hàng {0}', 'Booth backdrop of {0}'],
+  about: ['Giới thiệu doanh nghiệp', 'About the company'],
+  contact: ['Liên hệ', 'Contact'],
+  photos: ['Hình ảnh sản phẩm', 'Product photos'],
+  photoOf: ['Hình ảnh sản phẩm của {0}', 'Products of {0}'],
+  intro: ['Màn mở đầu', 'Welcome'],
+  preparing: ['Đang chuẩn bị sảnh…', 'Preparing the hall…'],
+  enter: ['Vào tham quan', 'Enter the showroom'],
+  loading: ['Đang tải phòng trưng bày…', 'Loading the showroom…'],
+  skip: ['Bấm lần nữa để bỏ qua.', 'Click again to skip.'],
+  helpTouch: ['Chạm sàn để đi, kéo để xoay, chạm gian hàng để xem.', 'Tap the floor to walk, drag to look around, tap a booth to view it.'],
+  helpMouse: ['Bấm vào sàn hoặc dùng W A S D để đi, kéo chuột để xoay, bấm vào gian hàng để xem.', 'Click the floor or use W A S D to walk, drag to look around, click a booth to view it.'],
+  no3D: ['Thiết bị này không hiển thị được cảnh 3D. Bạn vẫn xem được từng gian trong danh sách.', 'This device cannot show the 3D scene. You can still open every booth from the list.'],
+  pause: ['Tạm dừng', 'Pause'],
+  resume: ['Tiếp tục', 'Resume'],
+  nextStop: ['Gian kế tiếp', 'Next booth'],
+  stop: ['Kết thúc', 'End tour'],
+  tourDone: ['Quý khách đã tham quan hết {0} gian hàng.', 'You have visited all {0} booths.'],
+};
+const params = new URLSearchParams(location.search), listeners = [];
+export let lang = params.get('lang') === 'en' ? 'en' : 'vi';
+export const t = (key, ...values) => WORDS[key][lang === 'en' ? 1 : 0].replace(/\{(\d)\}/g, (_, k) => values[k]);
+// Lấy bản tiếng Anh nếu có, mục nào thiếu thì giữ tiếng Việt.
+export const local = item => item && (lang === 'en' && item.en ? { ...item, ...item.en, catalogue: item.catalogue && { ...item.catalogue, ...item.en.catalogue } } : item);
+// Tên doanh nghiệp, nội dung chưa dịch vẫn là tiếng Việt: báo cho trình đọc màn hình biết.
+export const contentLang = item => lang === 'en' && item.en ? 'en' : 'vi';
+export function word(element, key) { // đổi chữ của một nút và nhớ khóa để lần sau đổi ngôn ngữ vẫn đúng
+  element.dataset.t = key;
+  element.textContent = t(key);
+}
+export function translate(root = document) {
+  for (const e of root.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
+  for (const e of root.querySelectorAll('[data-t-label]')) e.setAttribute('aria-label', t(e.dataset.tLabel));
+  for (const e of root.querySelectorAll('[data-t-title]')) e.title = t(e.dataset.tTitle);
+}
+export const onLang = f => { listeners.push(f); };
+export function setLang(value) {
+  lang = value;
+  document.documentElement.lang = value;
+  const url = new URL(location.href);
+  if (value === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+  history.replaceState(null, '', url);
+  translate();
+  for (const f of listeners) f();
+}

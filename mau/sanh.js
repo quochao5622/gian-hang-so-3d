@@ -1,6 +1,6 @@
 // Dựng sảnh trưng bày: phòng, gian hàng, vách danh dự và ánh sáng.
 // Ánh sáng được vẽ sẵn bằng các mảng sáng trong suốt, chia theo từng hàng gian để bật dần được.
-import { BOOTHS, CATALOGUES, TITLE, SERIF, SANS, link, logo, asColor, loadBooths, coverPhoto, drawText } from './chung.js';
+import { BOOTHS, TITLE, SERIF, SANS, link, logo, asColor, loadBooths, coverPhoto, drawText } from './chung.js';
 
 export const WALL_X = 8, DEPTH = 2.2, BAY = 5.6, HEIGHT = 7, WING = 1.2;
 export const ROW = Math.ceil(BOOTHS.length / 2), HALF = BAY * ROW / 2, FRONT = -HALF - 5, BACK = HALF + 4; // mỗi bên ROW gian
@@ -279,14 +279,14 @@ export async function buildHall(T, renderer, rich, redraw) {
     // Ảnh bìa tải sau, không bắt khách chờ mới vào được sảnh.
     photo.onload = () => {
       const s = Math.max(512 / photo.width, 270 / photo.height), w = 512 / s, h = 270 / s;
-      g.drawImage(photo, (photo.width - w) / 2, (photo.height - h) * (CATALOGUES[i].coverY ?? 0.5), w, h, 0, 300, 512, 270);
+      g.drawImage(photo, (photo.width - w) / 2, (photo.height - h) * (BOOTHS[i].catalogue.coverY ?? 0.5), w, h, 0, 300, 512, 270);
       texture.needsUpdate = true;
       redraw();
     };
     photo.src = coverPhoto(i);
     drawText(g, 'CATALOGUE', 26, 24, 460, 80, 58, GOLD, `700 {} ${SERIF}`);
-    drawText(g, CATALOGUES[i].name, 26, 102, 460, 82, 28, IVORY);
-    drawText(g, 'Bấm để xem', 26, 590, 460, 90, 34, IVORY, `400 {} ${SANS}`);
+    drawText(g, BOOTHS[i].catalogue.name, 26, 102, 460, 82, 28, IVORY);
+    drawText(g, 'Bấm để xem · Open', 26, 590, 460, 90, 32, IVORY, `400 {} ${SANS}`);
     const cover = lit(row, new T.MeshBasicMaterial({ map: texture }), 0.04), white = M('white', row);
     const group = new T.Group(), sides = [white, white, white, white, cover, M('panel', row)];
     const add = (geometry, material, px, py, pz) => {
@@ -337,7 +337,7 @@ export async function buildHall(T, renderer, rich, redraw) {
     box(0.6, 0.82, 1.5, cx, 0.47, cz, M('stone', row), true);
     box(0.64, 0.03, 1.54, cx, 0.895, cz, M('brass', row));
     picture(1.36, 0.777, counterTexture(i), cx - side * 0.305, 0.47, cz, ry, row).userData.booth = i;
-    if (!BOOTHS[i].empty) stands.push(bookStand(i, cx, cz, ry, side, row));
+    if (BOOTHS[i].catalogue) stands.push(bookStand(i, cx, cz, ry, side, row));
     const tx = at(0.95), tz = z - 1.75;
     shadow(1.5, 2.4, tx, tz);
     cylinder(0.36, 0.03, tx, 0.74, tz, M('stone', row));

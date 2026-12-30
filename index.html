@@ -1,34 +1,41 @@
 <!doctype html>
-<html lang="vi" data-so-gian="20">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070d1c">
   <title>THAM QUAN 3D - KHÔNG GIAN TRƯNG BÀY SỐ</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1a3b'/%3E%3Cpath d='M16 5l9.5 5.5v11L16 27l-9.5-5.5v-11z' fill='none' stroke='%23e3bd6b' stroke-width='2.5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="mau/chung.css?v=2">
+  <link rel="stylesheet" href="mau/chung.css?v=3">
   <!-- Sửa file trong mau/ thì tăng số v ở đây và ở dòng chung.css, để máy từng mở bản cũ không trộn file cũ với file mới. -->
   <script type="importmap">
     { "imports": {
       "three": "./dist/three/three.module.min.js",
-      "./mau/chung.js": "./mau/chung.js?v=2",
-      "./mau/mo-dau.js": "./mau/mo-dau.js?v=2",
-      "./mau/di-chuyen.js": "./mau/di-chuyen.js?v=2",
-      "./mau/sanh.js": "./mau/sanh.js?v=2",
-      "./mau/tham-quan.js": "./mau/tham-quan.js?v=2"
+      "./mau/doanh-nghiep.js": "./mau/doanh-nghiep.js?v=3",
+      "./mau/ngon-ngu.js": "./mau/ngon-ngu.js?v=3",
+      "./mau/chung.js": "./mau/chung.js?v=3",
+      "./mau/mo-dau.js": "./mau/mo-dau.js?v=3",
+      "./mau/di-chuyen.js": "./mau/di-chuyen.js?v=3",
+      "./mau/sanh.js": "./mau/sanh.js?v=3",
+      "./mau/tham-quan.js": "./mau/tham-quan.js?v=3"
     } }
   </script>
 </head>
 <body class="full">
-  <canvas id="scene" tabindex="0" aria-label="Phòng trưng bày 3D. Dùng phím mũi tên hoặc W A S D để đi lại, hoặc mở Danh sách gian hàng."></canvas>
+  <canvas id="scene" tabindex="0" data-t-label="scene"></canvas>
   <script type="module">
-    import { hint, no3D } from './mau/chung.js';
+    import { hint, no3D, linked, showBooth, toggleList } from './mau/chung.js';
     import { ready } from './mau/mo-dau.js';
-    hint('Đang tải phòng trưng bày…');
+    hint('loading');
+    if (linked >= 0) showBooth(linked); // khách quét QR xem được ngay, sảnh 3D tải phía sau
     try {
       const { start } = await import('./mau/di-chuyen.js');
       await start(await import('three'));
-    } catch (e) { no3D(e); ready(); }
+    } catch (e) {
+      no3D(e);
+      if (linked >= 0) toggleList(false);
+      ready();
+    }
   </script>
 </body>
 </html>
