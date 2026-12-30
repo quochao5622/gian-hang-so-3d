@@ -1,12 +1,17 @@
 // Chữ trên giao diện, tiếng Việt và tiếng Anh. Nội dung doanh nghiệp nằm ở doanh-nghiep.js.
 // Trong HTML: data-t="khóa" thay chữ, data-t-label="khóa" thay aria-label, data-t-title="khóa" thay title.
+import { PROGRAM, BOOTHS } from './doanh-nghiep.js';
+
 const WORDS = {
   tour: ['Tham quan tự động', 'Guided tour'],
   list: ['Danh sách gian hàng', 'Exhibitors'],
   fullscreen: ['Toàn màn hình', 'Full screen'],
   exitFullscreen: ['Thu nhỏ', 'Exit full screen'],
   controls: ['Điều khiển', 'Controls'],
-  toLang: ['Switch to English', 'Chuyển sang tiếng Việt'],
+  otherLang: ['English', 'Tiếng Việt'],
+  viOnly: ['', 'This company profile is currently available in Vietnamese only.'],
+  coverOpen: ['Bấm để xem', 'Click to open'],
+  thanks: ['Cảm ơn quý khách\nđã tham quan', 'Thank you\nfor visiting'],
   scene: ['Phòng trưng bày 3D. Dùng phím mũi tên hoặc W A S D để đi lại, hoặc mở Danh sách gian hàng.', '3D showroom. Use the arrow keys or W A S D to move around, or open Exhibitors.'],
   original: ['Mở ảnh gốc', 'Open original image'],
   larger: ['Mở ảnh lớn', 'Open larger image'],
@@ -28,7 +33,7 @@ const WORDS = {
   photos: ['Hình ảnh sản phẩm', 'Product photos'],
   photoOf: ['Hình ảnh sản phẩm của {0}', 'Products of {0}'],
   intro: ['Màn mở đầu', 'Welcome'],
-  preparing: ['Đang chuẩn bị sảnh…', 'Preparing the hall…'],
+  preparing: ['Đang chuẩn bị sảnh…', 'Preparing the showroom…'],
   enter: ['Vào tham quan', 'Enter the showroom'],
   loading: ['Đang tải phòng trưng bày…', 'Loading the showroom…'],
   skip: ['Bấm lần nữa để bỏ qua.', 'Click again to skip.'],
@@ -43,6 +48,9 @@ const WORDS = {
 };
 const params = new URLSearchParams(location.search), listeners = [];
 export let lang = params.get('lang') === 'en' ? 'en' : 'vi';
+// Khách chỉ thấy nút đổi ngôn ngữ khi bản tiếng Anh đã đủ để đọc. Ai mở bằng ?lang=en thì luôn thấy.
+export const canSwitch = lang === 'en' || !!PROGRAM.en && BOOTHS.every(b => b.en?.name && b.en?.product);
+export const program = () => lang === 'en' && PROGRAM.en ? { ...PROGRAM, ...PROGRAM.en } : PROGRAM;
 export const t = (key, ...values) => WORDS[key][lang === 'en' ? 1 : 0].replace(/\{(\d)\}/g, (_, k) => values[k]);
 // Lấy bản tiếng Anh nếu có, mục nào thiếu thì giữ tiếng Việt.
 export const local = item => item && (lang === 'en' && item.en ? { ...item, ...item.en, catalogue: item.catalogue && { ...item.catalogue, ...item.en.catalogue } } : item);
@@ -57,6 +65,9 @@ export function translate(root = document) {
   for (const e of root.querySelectorAll('[data-t-label]')) e.setAttribute('aria-label', t(e.dataset.tLabel));
   for (const e of root.querySelectorAll('[data-t-title]')) e.title = t(e.dataset.tTitle);
 }
+// Nút đổi ngôn ngữ, dùng ở thanh trên cùng và màn mở đầu.
+export const LANG_BUTTON = `<button class="lang" data-t="otherLang" ${canSwitch ? '' : 'hidden'}></button>`;
+addEventListener('click', e => { if (e.target.closest?.('.lang')) setLang(lang === 'en' ? 'vi' : 'en'); });
 export const onLang = f => { listeners.push(f); };
 export function setLang(value) {
   lang = value;

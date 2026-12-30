@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Thẻ QR để quầy</title>
-  <link rel="stylesheet" href="mau/chung.css?v=3">
+  <link rel="stylesheet" href="mau/chung.css?v=4">
   <!-- Thẻ A6 để quầy. Mở trang này rồi in ra PDF, mỗi thẻ một trang.
        ?goc=https://ten-mien/duong-dan/  xuất đủ thẻ với tên miền thật.
        Không có goc: chỉ ra một thẻ mẫu có chữ BẢN MẪU. ?gian=ten-gian: chỉ in một gian. -->
@@ -30,7 +30,7 @@
 <body>
   <main></main>
   <script type="module">
-    import { BOOTHS } from './mau/doanh-nghiep.js?v=3';
+    import { BOOTHS } from './mau/doanh-nghiep.js?v=4';
     import { qrcode } from './dist/qr/qrcode.js';
     const params = new URLSearchParams(location.search), base = params.get('goc'), only = params.get('gian');
     const list = BOOTHS.filter(b => b.catalogue && (only ? b.id === only : base || b.id === 'hong-ky'));

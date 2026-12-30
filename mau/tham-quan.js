@@ -19,7 +19,7 @@ export function createTour({ go, home, halt }) {
 
   function label() {
     const b = local(BOOTHS[order[k]]);
-    $('t-number').textContent = String(k + 1).padStart(2, '0');
+    $('t-number').textContent = String(order[k] + 1).padStart(2, '0');
     $('t-name').textContent = b.name;
     $('t-product').textContent = b.product;
     $('t-name').lang = $('t-product').lang = contentLang(BOOTHS[order[k]]);

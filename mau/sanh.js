@@ -1,6 +1,7 @@
 // Dựng sảnh trưng bày: phòng, gian hàng, vách danh dự và ánh sáng.
 // Ánh sáng được vẽ sẵn bằng các mảng sáng trong suốt, chia theo từng hàng gian để bật dần được.
-import { BOOTHS, TITLE, SERIF, SANS, link, logo, asColor, loadBooths, coverPhoto, drawText } from './chung.js';
+import { BOOTHS, SERIF, SANS, link, logo, image, asColor, loadBooths, coverPhoto, drawText } from './chung.js';
+import { t, lang, local, program, onLang } from './ngon-ngu.js';
 
 export const WALL_X = 8, DEPTH = 2.2, BAY = 5.6, HEIGHT = 7, WING = 1.2;
 export const ROW = Math.ceil(BOOTHS.length / 2), HALF = BAY * ROW / 2, FRONT = -HALF - 5, BACK = HALF + 4; // mỗi bên ROW gian
@@ -55,6 +56,15 @@ export async function buildHall(T, renderer, rich, redraw) {
     c.width = w; c.height = h;
     draw(c.getContext('2d'), w, h);
     return asColor(T, new T.CanvasTexture(c));
+  }
+  // Bảng có chữ: đổi ngôn ngữ thì vẽ lại, nhưng chỉ khi chữ thật sự khác. text() trả về chữ đang cần hiện.
+  function textBoard(w, h, text, draw) {
+    let shown = text();
+    const paint = (g, w, h) => { g.save(); g.clearRect(0, 0, w, h); draw(g, w, h, shown); g.restore(); };
+    const texture = canvasTexture(w, h, paint);
+    const repaint = () => { paint(texture.image.getContext('2d'), w, h); texture.needsUpdate = true; redraw(); };
+    onLang(() => { if (text() !== shown) { shown = text(); repaint(); } });
+    return { texture, repaint };
   }
   const flutes = canvasTexture(256, 8, (g, w, h) => { // vách lam sóng dọc
     for (let k = 0; k < 4; k++) {
@@ -125,24 +135,24 @@ export async function buildHall(T, renderer, rich, redraw) {
     f.addColorStop(0, '#1a3165'); f.addColorStop(1, '#0c1a3b');
     g.fillStyle = f; g.fillRect(0, 0, w, h);
   }
-  const signTexture = (i, w, h, logoW, size) => canvasTexture(w, h, g => {
+  const signTexture = (i, w, h, logoW, size) => textBoard(w, h, () => local(BOOTHS[i]).name, (g, w, h, name) => {
     navy(g, w, h);
     chip(g, i, 26, 22, logoW, h - 44);
-    drawText(g, BOOTHS[i].name.toUpperCase(), logoW + 50, 14, w - logoW - 76, h - 28, size, IVORY);
+    drawText(g, name.toUpperCase(), logoW + 50, 14, w - logoW - 76, h - 28, size, IVORY);
     g.fillStyle = GOLD; g.fillRect(0, h - 5, w, 5);
-  });
-  const counterTexture = i => canvasTexture(840, 480, (g, w, h) => {
+  }).texture;
+  const counterTexture = i => textBoard(840, 480, () => local(BOOTHS[i]).name, (g, w, h, name) => {
     navy(g, w, h);
     g.strokeStyle = GOLD; g.lineWidth = 3; g.strokeRect(22, 22, w - 44, h - 44);
     chip(g, i, 200, 62, 440, 176);
-    drawText(g, BOOTHS[i].name.toUpperCase(), 60, 262, w - 120, 160, 42, IVORY);
-  });
-  const goldText = (text, w, h, size) => canvasTexture(w, h, g => {
+    drawText(g, name.toUpperCase(), 60, 262, w - 120, 160, 42, IVORY);
+  }).texture;
+  const goldText = (text, w, h, size) => textBoard(w, h, text, (g, w, h, words) => {
     const f = g.createLinearGradient(0, 0, 0, h);
     f.addColorStop(0, '#fff0cb'); f.addColorStop(1, '#ecc77f');
     g.shadowColor = '#00000080'; g.shadowBlur = 6; g.shadowOffsetY = 4;
-    drawText(g, text, w * 0.02, 0, w * 0.96, h, size, f, `700 {} ${SERIF}`);
-  });
+    drawText(g, words, w * 0.02, 0, w * 0.96, h, size, f, `700 {} ${SERIF}`);
+  }).texture;
 
   // ---------- Phòng ----------
   const length = BACK - FRONT, midZ = (BACK + FRONT) / 2;
@@ -250,20 +260,20 @@ export async function buildHall(T, renderer, rich, redraw) {
   glow(17, 8, ROUND, '#3f6cc4', 0.42, ROW, 0, 3.4, FRONT + 0.03, 0);
   glow(WALL_X * 2, 3.2, RISE, '#ffb866', 0.38, ROW, 0, 1.75, FRONT + 0.035, 0);
   threeSeals(0, 5.55, FRONT, 0.68, 2.2, ROW);
-  picture(11.6, 2.42, goldText(TITLE, 2320, 484, 100), 0, 3.55, FRONT + 0.12, 0, ROW, { transparent: true, depthWrite: false, fog: false });
+  picture(11.6, 2.42, goldText(() => program().title, 2320, 484, 100), 0, 3.55, FRONT + 0.12, 0, ROW, { transparent: true, depthWrite: false, fog: false });
   picture(15.4, 2.2, canvasTexture(2800, 400, drawSkyline), 0, 1.3, FRONT + 0.09, 0, ROW, { transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false });
   box(WALL_X * 2, 0.05, 0.06, 0, 0.16, FRONT + 0.05, led(ROW));
 
   fluted(WALL_X * 2, HEIGHT, 0, 0, HEIGHT / 2, BACK - 0.01, Math.PI);
   glow(13, 6, ROUND, '#ffb866', 0.35, 0, 0, 3, BACK - 0.03, Math.PI);
-  picture(9, 1.5, goldText('Cảm ơn quý khách\nđã tham quan', 1800, 300, 104), 0, 3, BACK - 0.06, Math.PI, 0, { transparent: true, depthWrite: false });
+  picture(9, 1.5, goldText(() => t('thanks'), 1800, 300, 104), 0, 3, BACK - 0.06, Math.PI, 0, { transparent: true, depthWrite: false });
 
   // ---------- Bảng treo ở cửa vào ----------
   const hangZ = HALF - 13, hangRow = 2;
   box(11.6, 1.6, 0.14, 0, 5.55, hangZ, M('brass', hangRow));
   box(11.52, 1.52, 0.16, 0, 5.55, hangZ, M('panel', hangRow));
   threeSeals(-3.75, 5.55, hangZ + 0.08, 0.5, 1.22, hangRow);
-  picture(7.3, 1.36, goldText(TITLE, 1825, 340, 74), 1.9, 5.55, hangZ + 0.12, 0, hangRow, { transparent: true, depthWrite: false });
+  picture(7.3, 1.36, goldText(() => program().title, 1825, 340, 74), 1.9, 5.55, hangZ + 0.12, 0, hangRow, { transparent: true, depthWrite: false });
   for (const x of [-4.8, 4.8]) cylinder(0.02, 0.7, x, 6.65, hangZ, M('brass', hangRow));
 
   // ---------- Gian hàng: nửa đầu bên trái, nửa sau bên phải, tính từ cửa vào ----------
@@ -271,22 +281,24 @@ export async function buildHall(T, renderer, rich, redraw) {
   const stands = [], signs = [];
   // Catalogue dựng nghiêng trên quầy, luôn ở phía gần tâm gian để đứng chính diện vẫn thấy, cạnh một chồng cuốn đặt nằm.
   function bookStand(i, x, z, ry, side, row) {
-    const c = document.createElement('canvas'), g = c.getContext('2d'), photo = new Image(), texture = asColor(T, new T.CanvasTexture(c));
-    c.width = 512; c.height = 704;
-    navy(g, 512, 704);
-    g.fillStyle = '#ffffff'; g.fillRect(0, 190, 512, 380);
-    drawLogo(g, i, 106, 202, 300, 84);
+    const photo = new Image();
+    let loaded = false;
+    const { texture, repaint } = textBoard(512, 704, () => `${local(BOOTHS[i]).catalogue.name}\n${t('coverOpen')}`, (g, cw, ch, words) => {
+      const [name, open] = words.split('\n');
+      navy(g, 512, 704);
+      g.fillStyle = '#ffffff'; g.fillRect(0, 190, 512, 380);
+      drawLogo(g, i, 106, 202, 300, 84);
+      if (loaded) {
+        const s = Math.max(512 / photo.width, 270 / photo.height), w = 512 / s, h = 270 / s;
+        g.drawImage(photo, (photo.width - w) / 2, (photo.height - h) * (BOOTHS[i].catalogue.coverY ?? 0.5), w, h, 0, 300, 512, 270);
+      }
+      drawText(g, 'CATALOGUE', 26, 24, 460, 80, 58, GOLD, `700 {} ${SERIF}`);
+      drawText(g, name, 26, 102, 460, 82, 28, IVORY);
+      drawText(g, open, 26, 590, 460, 90, 34, IVORY, `400 {} ${SANS}`);
+    });
     // Ảnh bìa tải sau, không bắt khách chờ mới vào được sảnh.
-    photo.onload = () => {
-      const s = Math.max(512 / photo.width, 270 / photo.height), w = 512 / s, h = 270 / s;
-      g.drawImage(photo, (photo.width - w) / 2, (photo.height - h) * (BOOTHS[i].catalogue.coverY ?? 0.5), w, h, 0, 300, 512, 270);
-      texture.needsUpdate = true;
-      redraw();
-    };
+    photo.onload = () => { loaded = true; repaint(); };
     photo.src = coverPhoto(i);
-    drawText(g, 'CATALOGUE', 26, 24, 460, 80, 58, GOLD, `700 {} ${SERIF}`);
-    drawText(g, BOOTHS[i].catalogue.name, 26, 102, 460, 82, 28, IVORY);
-    drawText(g, 'Bấm để xem · Open', 26, 590, 460, 90, 32, IVORY, `400 {} ${SANS}`);
     const cover = lit(row, new T.MeshBasicMaterial({ map: texture }), 0.04), white = M('white', row);
     const group = new T.Group(), sides = [white, white, white, white, cover, M('panel', row)];
     const add = (geometry, material, px, py, pz) => {
@@ -316,7 +328,16 @@ export async function buildHall(T, renderer, rich, redraw) {
     fluted(BAY - 0.24, 4.7, row, at(0.01), 2.35, z, ry);
     glow(w * 1.75, h * 1.5, ROUND, '#ffbf73', 2.6, row, at(0.03), 2.1, z, ry); // quầng sáng sau backdrop
     box(0.08, h + 0.09, w + 0.09, at(0.05), 2.1, z, M('brass', row));
-    picture(w, h, textures[i], at(0.1), 2.1, z, ry, row).userData.booth = i;
+    const backdrop = picture(w, h, textures[i], at(0.1), 2.1, z, ry, row);
+    backdrop.userData.booth = i;
+    if (BOOTHS[i].en?.backdrop) { // backdrop có bản riêng cho từng ngôn ngữ
+      const maps = { [lang]: textures[i] };
+      onLang(async () => {
+        const now = lang;
+        maps[now] ??= asColor(T, await loader.loadAsync(image(i)));
+        if (now === lang) { backdrop.material.map = maps[now]; redraw(); }
+      });
+    }
     glow(DEPTH * 1.5, BAY * 0.95, ROUND, WARM, 0.34, row, at(DEPTH * 0.5), 0.034, z, 0, true);
     glow(2.6, BAY * 0.9, ROUND, WARM, 0.2, row, at(DEPTH + 0.6), 0.014, z, 0, true);
 

@@ -1,13 +1,12 @@
 // Giao diện dùng chung: thanh trên cùng, danh sách gian, hộp chi tiết, catalogue và tiện ích vẽ chữ.
-import { PROGRAM, BOOTHS } from './doanh-nghiep.js';
-import { t, lang, local, contentLang, word, translate, onLang, setLang } from './ngon-ngu.js';
+import { BOOTHS } from './doanh-nghiep.js';
+import { t, lang, local, contentLang, program, word, translate, onLang, LANG_BUTTON } from './ngon-ngu.js';
 export { BOOTHS };
-export const TITLE = PROGRAM.title;
 
 const root = new URL('..', import.meta.url);
 export const link = path => new URL(path, root).href;
 // Thay ảnh gian hoặc logo thì tăng số v để máy từng mở bản cũ tải lại ảnh.
-export const image = i => link(`trung-bay-3d/gian-${BOOTHS[i].img}.webp?v=2`);
+export const image = i => link(`trung-bay-3d/gian-${local(BOOTHS[i]).backdrop ?? BOOTHS[i].img}.webp?v=2`);
 export const logo = i => link(`trung-bay-3d/logo/${BOOTHS[i].img}.webp?v=2`);
 const photo = n => link(`trung-bay-3d/san-pham-${n}.webp`);
 export const coverPhoto = i => photo(BOOTHS[i].catalogue.photos[0]);
@@ -20,7 +19,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <p class="brand"><span id="brand"></span><small id="brand-note"></small></p>
     <button id="tour" data-t="tour" hidden></button>
     <button id="toggle" data-t="list" aria-expanded="false" aria-controls="list"></button>
-    <button id="lang" data-t-label="toLang"></button>
+    ${LANG_BUTTON}
     <button id="fullscreen" data-t="fullscreen" hidden></button>
   </nav>
   <ul id="list" hidden></ul>
@@ -33,6 +32,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <img id="logo" alt="">
         <h2 id="name"></h2>
         <p id="product"></p>
+        <p id="vi-only" class="notice" data-t="viOnly"></p>
         <button class="primary" id="open-catalogue" data-t="openCatalogue" autofocus></button>
         <div id="contacts">
           <a id="c-call"><span data-t="call"></span><b></b></a>
@@ -49,6 +49,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <div class="book">
       <section class="leaf">
         <img id="k-logo" alt=""><h2 id="k-name"></h2><p id="k-slogan"></p>
+        <p id="k-vi-only" class="notice" data-t="viOnly"></p>
         <div id="k-intro"><h3 data-t="about"></h3><p id="k-about"></p></div>
         <h3 id="k-heading"></h3><ul id="k-points"></ul>
         <div id="k-contact"><h3 data-t="contact"></h3><p id="k-address"></p><p><a id="k-phone"></a></p><p><a id="k-email"></a></p><p><a id="k-web" target="_blank" rel="noopener"></a></p></div>
@@ -117,6 +118,7 @@ export function showBooth(i) {
   $('product').textContent = b.product;
   $('name').lang = $('product').lang = contentLang(BOOTHS[i]);
   $('logo').src = logo(i);
+  $('vi-only').hidden = contentLang(BOOTHS[i]) === lang;
   $('open-catalogue').hidden = $('share').hidden = !c;
   fill($('c-call'), to.call, c?.phone?.split(',')[0]); // chỉ hiện số sẽ gọi, catalogue mới ghi đủ
   fill($('c-email'), to.email, c?.email);
@@ -129,12 +131,14 @@ let opened = 0;
 export function showCatalogue(i) {
   opened = i;
   const c = local(BOOTHS[i]).catalogue, to = contacts(c);
+  const inEnglish = BOOTHS[i].en?.catalogue ?? {};
   for (const key of ['name', 'slogan', 'about', 'heading', 'address']) {
     $(`k-${key}`).textContent = c[key] ?? '';
-    $(`k-${key}`).lang = contentLang(BOOTHS[i]);
+    $(`k-${key}`).lang = inEnglish[key] ? lang : 'vi';
   }
-  $('k-points').lang = contentLang(BOOTHS[i]);
+  $('k-points').lang = inEnglish.points ? lang : 'vi';
   $('k-logo').src = logo(i);
+  $('k-vi-only').hidden = lang === 'vi' || !!BOOTHS[i].en?.catalogue;
   $('k-slogan').hidden = !c.slogan;
   $('k-intro').hidden = !c.about;
   $('k-points').replaceChildren(...c.points.map(p => Object.assign(document.createElement('li'), { textContent: p })));
@@ -164,18 +168,18 @@ export function no3D(error) {
 function renderList() {
   $('list').replaceChildren(...BOOTHS.map((b, i) => {
     const li = document.createElement('li'), button = document.createElement('button'), n = document.createElement('b');
+    const name = Object.assign(document.createElement('span'), { textContent: local(b).name, lang: contentLang(b) });
     n.textContent = i + 1;
-    button.append(n, Object.assign(new Image(), { src: logo(i), alt: '', loading: 'lazy' }), local(b).name);
+    button.append(n, Object.assign(new Image(), { src: logo(i), alt: '', loading: 'lazy' }), name);
     button.onclick = () => { toggleList(false); hint(); ui.go(i); };
     li.append(button);
     return li;
   }));
 }
 function renderTexts() {
-  const program = lang === 'en' && PROGRAM.en ? { ...PROGRAM, ...PROGRAM.en } : PROGRAM;
-  $('brand').textContent = program.brand;
-  $('brand-note').textContent = program.note;
-  $('lang').textContent = lang === 'en' ? 'VI' : 'EN';
+  document.title = program().tab;
+  $('brand').textContent = program().brand;
+  $('brand-note').textContent = program().note;
   renderList();
   if (hinted.length) $('hint').textContent = t(...hinted);
   if (dialog.open) showBooth(ui.current);
@@ -185,7 +189,6 @@ onLang(renderTexts);
 document.documentElement.lang = lang;
 translate();
 renderTexts();
-$('lang').onclick = () => setLang(lang === 'en' ? 'vi' : 'en');
 $('toggle').onclick = () => toggleList($('list').hidden);
 $('close').onclick = () => dialog.close();
 $('share').onclick = share;

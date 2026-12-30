@@ -6,12 +6,14 @@
 // en: bản tiếng Anh ĐÃ ĐƯỢC DOANH NGHIỆP DUYỆT, cùng cấu trúc, ví dụ
 //   en: { name: '...', product: '...', catalogue: { name: '...', about: '...', heading: '...', points: ['...'] } }
 //   Chưa có en, hoặc thiếu mục nào, thì chế độ tiếng Anh vẫn hiện nội dung tiếng Việt.
+//   Nút đổi ngôn ngữ tự hiện khi PROGRAM và mọi gian đều có en.name, en.product. Trước đó xem thử bằng ?lang=en.
 
 export const PROGRAM = {
+  tab: 'THAM QUAN 3D - KHÔNG GIAN TRƯNG BÀY SỐ', // tên trên thẻ trình duyệt
   title: 'KHÔNG GIAN TRƯNG BÀY SỐ, TÀI LIỆU SỐ SẢN PHẨM CÔNG NGHIỆP CHỦ LỰC VÀ NHÓM SẢN PHẨM CÔNG NGHIỆP TIỀM NĂNG\nTHÀNH PHỐ HỒ CHÍ MINH',
   brand: 'Không gian trưng bày số',
   note: 'Sản phẩm công nghiệp Thành phố Hồ Chí Minh',
-  // en: { title: '...', brand: '...', note: '...' }, chờ đơn vị chủ quản duyệt tên tiếng Anh
+  // en: { tab: '...', title: '...', brand: '...', note: '...' }, chờ đơn vị chủ quản duyệt tên tiếng Anh
 };
 
 export const BOOTHS = [
@@ -395,10 +397,12 @@ export const BOOTHS = [
     id: 'gian-19', img: '19',
     name: 'Sẵn sàng đón doanh nghiệp',
     product: 'Vị trí trưng bày dành cho doanh nghiệp công nghiệp Thành phố Hồ Chí Minh',
+    en: { name: 'Open for exhibitors', product: 'A space reserved for industrial companies of Ho Chi Minh City', backdrop: 'trong-en' },
   },
   {
     id: 'gian-20', img: '20',
     name: 'Sẵn sàng đón doanh nghiệp',
     product: 'Vị trí trưng bày dành cho doanh nghiệp công nghiệp Thành phố Hồ Chí Minh',
+    en: { name: 'Open for exhibitors', product: 'A space reserved for industrial companies of Ho Chi Minh City', backdrop: 'trong-en' },
   },
 ];
