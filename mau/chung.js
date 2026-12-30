@@ -1,6 +1,7 @@
 // Dữ liệu và hộp chi tiết cho sảnh trưng bày.
 // product: tóm tắt từ chính backdrop của doanh nghiệp.
-// Gian 1-18 là doanh nghiệp trong kỷ yếu. Gian 19-20 là dữ liệu mẫu.
+// Gian 1-18 là doanh nghiệp thật. Gian 19-20 còn trống (empty): không có catalogue, tham quan tự động bỏ qua.
+// Khi có doanh nghiệp: thay tên, bỏ empty, thêm mục vào CATALOGUES, thay ảnh gian-nn.webp và logo/nn.webp.
 // Muốn hiện nhiều hơn 10 gian thì khai báo <html data-so-gian="20">.
 // Logo của gian n: trung-bay-3d/logo/nn.webp, backdrop: trung-bay-3d/gian-nn.webp.
 const count = Number(document.documentElement.dataset.soGian ?? 10);
@@ -23,11 +24,11 @@ export const BOOTHS = [
   { name: 'Công ty CP Thang máy Thiên Nam', product: 'Thang máy tải khách, gia đình, tải hàng' },
   { name: 'Công ty CP Sản xuất Nhựa Duy Tân', product: 'Nhựa gia dụng, công nghiệp và bao bì' },
   { name: 'Công ty TNHH MTV Công nghiệp – In – Bao bì LIKSIN', product: 'In ấn và bao bì' },
-  { name: 'Doanh nghiệp mẫu 19', product: 'Dữ liệu mẫu, sẽ cập nhật khi có doanh nghiệp' },
-  { name: 'Doanh nghiệp mẫu 20', product: 'Dữ liệu mẫu, sẽ cập nhật khi có doanh nghiệp' },
+  { name: 'Sẵn sàng đón doanh nghiệp', product: 'Vị trí trưng bày dành cho doanh nghiệp công nghiệp Thành phố Hồ Chí Minh', empty: true },
+  { name: 'Sẵn sàng đón doanh nghiệp', product: 'Vị trí trưng bày dành cho doanh nghiệp công nghiệp Thành phố Hồ Chí Minh', empty: true },
 ].slice(0, count);
 // Catalogue đặt trên quầy, xếp cùng thứ tự với BOOTHS. Không có thông tin thì bỏ trống, đừng tự thêm.
-// Gian 1, 3, 5, 6: chép từ trang giới thiệu trong kỷ yếu. Các gian còn lại: chép (và dịch) từ backdrop.
+// Gian 1, 3, 5, 6: chép từ trang giới thiệu của doanh nghiệp. Các gian còn lại: chép (và dịch) từ backdrop.
 // coverY: phần ảnh đầu tiên lấy làm bìa, 0 là mép trên, 1 là mép dưới.
 export const CATALOGUES = [
   {
@@ -314,35 +315,24 @@ export const CATALOGUES = [
     web: 'www.liksin.vn',
     photos: ['18', '18b'],
   },
-  // Gian mẫu: khi có doanh nghiệp thì thay tên, nội dung, ảnh gian-nn.webp và logo/nn.webp.
-  {
-    name: 'Doanh nghiệp mẫu 19',
-    about: 'Đây là dữ liệu mẫu. Nội dung giới thiệu sẽ được cập nhật khi có doanh nghiệp.',
-    heading: 'Sản phẩm',
-    points: ['Sản phẩm mẫu 1.', 'Sản phẩm mẫu 2.', 'Sản phẩm mẫu 3.'],
-    photos: [],
-  },
-  {
-    name: 'Doanh nghiệp mẫu 20',
-    about: 'Đây là dữ liệu mẫu. Nội dung giới thiệu sẽ được cập nhật khi có doanh nghiệp.',
-    heading: 'Sản phẩm',
-    points: ['Sản phẩm mẫu 1.', 'Sản phẩm mẫu 2.', 'Sản phẩm mẫu 3.'],
-    photos: [],
-  },
 ];
 const photo = n => link(`trung-bay-3d/san-pham-${n}.webp`);
-export const coverPhoto = i => CATALOGUES[i].photos.length ? photo(CATALOGUES[i].photos[0]) : image(i);
+export const coverPhoto = i => photo(CATALOGUES[i].photos[0]);
 export const TITLE = 'KHÔNG GIAN TRƯNG BÀY SỐ, TÀI LIỆU SỐ SẢN PHẨM CÔNG NGHIỆP CHỦ LỰC VÀ NHÓM SẢN PHẨM CÔNG NGHIỆP TIỀM NĂNG\nTHÀNH PHỐ HỒ CHÍ MINH';
 
 const root = new URL('..', import.meta.url);
 export const link = path => new URL(path, root).href;
-export const image = i => link(`trung-bay-3d/gian-${String(i + 1).padStart(2, '0')}.webp`);
-export const logo = i => link(`trung-bay-3d/logo/${String(i + 1).padStart(2, '0')}.webp`);
+// Thay ảnh gian hoặc logo thì tăng số v để máy từng mở bản cũ tải lại ảnh.
+export const image = i => link(`trung-bay-3d/gian-${String(i + 1).padStart(2, '0')}.webp?v=2`);
+export const logo = i => link(`trung-bay-3d/logo/${String(i + 1).padStart(2, '0')}.webp?v=2`);
 export const $ = id => document.getElementById(id);
 
 document.body.insertAdjacentHTML('beforeend', `
-  <nav class="bar">
+  <nav class="bar" aria-label="Điều khiển">
+    <p class="brand">Không gian trưng bày số<small>Sản phẩm công nghiệp Thành phố Hồ Chí Minh</small></p>
+    <button id="tour" hidden>Tham quan tự động</button>
     <button id="toggle" aria-expanded="false" aria-controls="list">Danh sách gian hàng</button>
+    <button id="fullscreen" hidden>Toàn màn hình</button>
   </nav>
   <ul id="list" hidden></ul>
   <p id="hint" role="status" class="off"></p>
@@ -354,7 +344,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <img id="logo" alt="">
         <h2 id="name"></h2>
         <p id="product"></p>
-        <button class="btn" id="open-catalogue">Mở catalogue</button>
+        <button class="primary" id="open-catalogue" autofocus>Mở catalogue</button>
         <div class="row"><button id="prev">Gian trước</button><button id="next">Gian sau</button></div>
         <button id="close">Đóng</button>
       </div>
@@ -395,6 +385,7 @@ export function showBooth(i) {
   $('name').textContent = b.name;
   $('product').textContent = b.product;
   $('logo').src = logo(i);
+  $('open-catalogue').hidden = !!b.empty;
   if (!dialog.open) dialog.showModal();
 }
 export function showCatalogue(i) {
@@ -406,7 +397,7 @@ export function showCatalogue(i) {
   $('k-points').replaceChildren(...c.points.map(p => Object.assign(document.createElement('li'), { textContent: p })));
   $('k-email').href = `mailto:${c.email}`;
   $('k-web').href = `https://${c.web}`;
-  $('k-photos').replaceChildren(...(c.photos.length ? c.photos.map(photo) : [image(i)]).map(src => {
+  $('k-photos').replaceChildren(...c.photos.map(photo).map(src => {
     const a = Object.assign(document.createElement('a'), { href: src, target: '_blank', rel: 'noopener', title: 'Mở ảnh lớn' });
     a.append(Object.assign(new Image(), { src, alt: `Hình ảnh sản phẩm của ${c.name}` }));
     return a;
@@ -442,6 +433,11 @@ const step = d => { showBooth((current + d + BOOTHS.length) % BOOTHS.length); ui
 $('prev').onclick = () => step(-1);
 $('next').onclick = () => step(1);
 addEventListener('keydown', e => { if (e.key === 'Escape') toggleList(false); });
+if (document.fullscreenEnabled) {
+  $('fullscreen').hidden = false;
+  $('fullscreen').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  addEventListener('fullscreenchange', () => { $('fullscreen').textContent = document.fullscreenElement ? 'Thu nhỏ' : 'Toàn màn hình'; });
+}
 
 // ---------- Tiện ích Three.js ----------
 export function asColor(T, texture) {
@@ -453,11 +449,12 @@ export async function loadBooths(T) {
   const loader = new T.TextureLoader();
   return (await Promise.all(BOOTHS.map((_, i) => loader.loadAsync(image(i))))).map(t => asColor(T, t));
 }
-// Bảng chữ, tự giảm cỡ chữ đến khi vừa khung. Ký tự \n trong text là chỗ bắt buộc xuống dòng.
-export function textTexture(T, text, w, h, size, color, background, balance = false) {
-  const c = document.createElement('canvas'), g = c.getContext('2d');
-  c.width = w; c.height = h;
-  g.fillStyle = background; g.fillRect(0, 0, w, h);
+export const SERIF = '"Playfair Display", Georgia, serif', SANS = '"Be Vietnam Pro", Arial, sans-serif';
+// Chữ vẽ lên canvas không tự chờ phông tải xong, nên phải gọi hàm này trước.
+export const loadFonts = () => Promise.all([`700 40px ${SERIF}`, `600 40px ${SANS}`, `400 40px ${SANS}`]
+  .map(font => document.fonts.load(font, 'Aa Ưu Đỗ'))).catch(e => console.warn('Không tải được phông chữ', e));
+// Viết chữ vào giữa khung w x h, tự giảm cỡ đến khi vừa. Ký tự \n là chỗ bắt buộc xuống dòng.
+export function drawText(g, text, x, y, w, h, size, color, font = `600 {} ${SANS}`, balance = true) {
   let lines, s = size;
   const wrap = max => text.split('\n').flatMap(part => {
     const out = [''];
@@ -469,17 +466,16 @@ export function textTexture(T, text, w, h, size, color, background, balance = fa
     return out;
   });
   for (; s > 12; s -= 2) {
-    g.font = `bold ${s}px Arial, sans-serif`;
-    lines = wrap(w * 0.9);
-    if (lines.length * s * 1.35 < h * 0.88) break;
+    g.font = font.replace('{}', `${s}px`);
+    lines = wrap(w);
+    if (lines.length * s * 1.35 <= h && lines.every(l => g.measureText(l).width <= w)) break;
   }
-  // balance: chia chữ đều các dòng, tránh rớt một chữ lẻ xuống dòng cuối.
-  if (balance) for (let max = w * 0.9; max > w * 0.3; max -= w * 0.02) {
+  // Chia chữ đều các dòng, tránh rớt một chữ lẻ xuống dòng cuối.
+  if (balance) for (let max = w; max > w * 0.3; max -= w * 0.02) {
     const next = wrap(max);
     if (next.length > lines.length) break;
     lines = next;
   }
   g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
-  lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * s * 1.35));
-  return asColor(T, new T.CanvasTexture(c));
+  lines.forEach((l, i) => g.fillText(l, x + w / 2, y + h / 2 + (i - (lines.length - 1) / 2) * s * 1.35));
 }
