@@ -3,17 +3,21 @@
 // img: số của ảnh trung-bay-3d/gian-nn.webp và logo/nn.webp. Đổi chỗ hai gian thì chỉ cần đổi chỗ hai mục.
 // catalogue: không có thông tin nào thì bỏ dòng đó, đừng tự thêm. Mục không có catalogue là gian còn trống.
 //   photos: ảnh trung-bay-3d/san-pham-....webp, ảnh đầu làm bìa. coverY: phần ảnh lấy làm bìa, 0 là mép trên, 1 là mép dưới.
-// en: bản tiếng Anh ĐÃ ĐƯỢC DOANH NGHIỆP DUYỆT, cùng cấu trúc, ví dụ
-//   en: { name: '...', product: '...', catalogue: { name: '...', about: '...', heading: '...', points: ['...'] } }
-//   Chưa có en, hoặc thiếu mục nào, thì chế độ tiếng Anh vẫn hiện nội dung tiếng Việt.
-//   Nút đổi ngôn ngữ tự hiện khi PROGRAM và mọi gian đều có en.name, en.product. Trước đó xem thử bằng ?lang=en.
+// en: bản tiếng Anh, cùng cấu trúc; mục nào thiếu thì chế độ tiếng Anh hiện tiếng Việt. Sửa tiếng Việt thì sửa luôn en.
+//   draft: true là bản dịch chưa được doanh nghiệp duyệt, trang sẽ ghi chú "reference translation". Duyệt xong thì xoá dòng draft.
+//   Nút đổi ngôn ngữ chỉ hiện khi PROGRAM và mọi gian đều có en.name, en.product.
 
 export const PROGRAM = {
   tab: 'THAM QUAN 3D - KHÔNG GIAN TRƯNG BÀY SỐ', // tên trên thẻ trình duyệt
   title: 'KHÔNG GIAN TRƯNG BÀY SỐ, TÀI LIỆU SỐ SẢN PHẨM CÔNG NGHIỆP CHỦ LỰC VÀ NHÓM SẢN PHẨM CÔNG NGHIỆP TIỀM NĂNG\nTHÀNH PHỐ HỒ CHÍ MINH',
   brand: 'Không gian trưng bày số',
   note: 'Sản phẩm công nghiệp Thành phố Hồ Chí Minh',
-  // en: { tab: '...', title: '...', brand: '...', note: '...' }, chờ đơn vị chủ quản duyệt tên tiếng Anh
+  en: { // tên tạm, chờ đơn vị chủ quản duyệt
+    tab: '3D TOUR - DIGITAL SHOWROOM',
+    title: 'DIGITAL SHOWROOM AND CATALOGUE OF KEY AND POTENTIAL INDUSTRIAL PRODUCTS\nOF HO CHI MINH CITY',
+    brand: 'Digital Showroom',
+    note: 'Industrial products of Ho Chi Minh City',
+  },
 };
 
 export const BOOTHS = [
@@ -38,6 +42,25 @@ export const BOOTHS = [
       web: 'www.tienthinhwire.com.vn/en/',
       photos: ['01'], coverY: 1,
     },
+    en: {
+      draft: true,
+      name: 'Tien Thinh Co., Ltd',
+      product: 'Enamelled copper and aluminium wire',
+      catalogue: {
+        name: 'Tien Thinh Co., Ltd',
+        slogan: 'The foundation of quality',
+        about: 'Tien Thinh Co., Ltd has 35 years of experience in manufacturing enamelled copper and aluminium wire. We are one of the leading companies in Southeast Asia in this field, taking part in the global supply chain and working with groups such as Samsung, Toyota, Toshiba...',
+        heading: 'Product features',
+        points: [
+          'All types of enamelled copper and aluminium wire; diameters from 0.05 mm to 4.00 mm; thermal ratings from 130°C to 240°C.',
+          'Made to international standards (UL, JIS C, NEMA, IEC, GB) or designed to customer requirements.',
+          'Quality management systems: ISO 9001:2015 & IATF 16949. Environmental management system: ISO 14001:2015 & RoHS and REACH certification.',
+          'Litz wire for heated seats, electric cars, in-car wireless charging, antennas, sensors, transceivers, inverters, control cables, induction hobs, rice cookers and medical spectrometers.',
+          'Magnet wire for motors, transformers, electronics and telecommunications.',
+        ],
+        address: '743 Provincial Road 15, Tân Thạnh Đông Commune, Củ Chi District, Ho Chi Minh City, Vietnam',
+      },
+    },
   },
   {
     id: 'idea', img: '02',
@@ -54,6 +77,22 @@ export const BOOTHS = [
         'Gia công CNC: sản xuất OEM và ODM.',
       ],
       photos: ['02'],
+    },
+    en: {
+      draft: true,
+      name: 'IDEA Technology Corporation JSC',
+      product: 'Machine design, automation, CNC machining',
+      catalogue: {
+        name: 'IDEA Technology Corporation JSC',
+        slogan: 'Every great machine starts with an idea.',
+        about: 'IDEA Group has been in operation since 2010, with more than 15 years of experience, over 250 customers, over 1,200 projects and over 260 engineers.',
+        heading: 'Business areas',
+        points: [
+          'Machine design: 3D CAD and engineering.',
+          'Automation solutions: turnkey production lines and robots.',
+          'CNC machining: OEM and ODM manufacturing.',
+        ],
+      },
     },
   },
   {
@@ -77,6 +116,24 @@ export const BOOTHS = [
       web: 'www.casumina.com/',
       photos: ['03'], coverY: 1,
     },
+    en: {
+      draft: true,
+      name: 'Southern Rubber Industry Joint Stock Company (CASUMINA)',
+      product: 'Tyres',
+      catalogue: {
+        name: 'Southern Rubber Industry Joint Stock Company (CASUMINA)',
+        slogan: 'Your trusted companion on the road',
+        about: 'Southern Rubber Industry Joint Stock Company – CASUMINA – was founded in the first years after the liberation of the country (19 April 1976). It is a leading tyre and tube manufacturer in Vietnam and a leader of the rubber industry. With dedicated and increasingly young leadership and a creative, highly skilled workforce, CASUMINA has set out a clear vision: "To become the leading tyre manufacturer in Southeast Asia".',
+        heading: 'Products and business areas',
+        points: [
+          'Manufacturing and trading of industrial rubber products and commercial rubber products.',
+          'Trading, import and export of raw materials, chemicals and equipment for the rubber industry.',
+          'Commercial services.',
+          'Real estate and other business lines as permitted by law.',
+        ],
+        address: 'Head office: 180 Nguyễn Thị Minh Khai Street, Ward 6, District 3, Ho Chi Minh City, Vietnam. Office: 146 Nguyễn Biểu Street, Ward 2, District 5, Ho Chi Minh City, Vietnam.',
+      },
+    },
   },
   {
     id: 'amura', img: '04',
@@ -96,6 +153,25 @@ export const BOOTHS = [
         'Quản lý chất lượng ISO 9001:2015; chứng nhận an toàn UL.',
       ],
       photos: ['04b', '04'],
+    },
+    en: {
+      draft: true,
+      name: 'CNS AMURA PRECISION Co., Ltd',
+      product: 'Moulds and plastic injection moulding',
+      catalogue: {
+        name: 'CNS AMURA PRECISION Co., Ltd',
+        slogan: 'Mold & Injection',
+        about: 'Moulds and plastic injection moulding services, producing plastic parts for cars and electronics.',
+        heading: 'Products and capabilities',
+        points: [
+          'Plastic injection moulds.',
+          'Stamping dies.',
+          'Die-casting moulds.',
+          'Plastic injection moulding services.',
+          'Machining accuracy of ±0.003 mm; 24/7 production capacity.',
+          'ISO 9001:2015 quality management; UL safety certification.',
+        ],
+      },
     },
   },
   {
@@ -120,6 +196,25 @@ export const BOOTHS = [
       web: 'www.en.hongky.com',
       photos: ['05'], coverY: 0.12,
     },
+    en: {
+      draft: true,
+      name: 'HONG KY',
+      product: 'Welding machines, drilling machines, electric motors',
+      catalogue: {
+        name: 'HONG KY',
+        slogan: 'Vietnam’s leading brand of machinery & welding machines',
+        about: 'Hong Ky Mechanical is the largest specialised manufacturer in Vietnam of welding transformers, TIG/MIG/INVERTER electronic welding machines, plasma cutters, electric motors, drilling machines, woodworking machines, steel processing machines and abrasives. With more than 35 years of manufacturing and nationwide distribution, we have invested in high-precision CNC machining technology to markedly improve product quality. Hong Ky is proud to be the first and only company in Vietnam to have successfully designed and built inverter welding machines, TIG and MIG welding machines and plasma cutters.',
+        heading: 'Product range',
+        points: [
+          'Welding machines and machine tools (MMA, TIG, MIG, PLASMA, bench drills, steel cutters...).',
+          'Woodworking machines (sanders, wood jointing machines, milling machines, drilling machines...).',
+          'Steel processing machines (slitting lines, decoiling and sheet cutting machines, tube mills...).',
+          'Electric motors (Hong Ky Motor).',
+          'Abrasives (abrasive brushes, white nylon brushes, abrasive belts...).',
+        ],
+        address: '38 Tây Lân Street, Bình Trị Đông A Ward, Bình Tân District, Ho Chi Minh City, Vietnam',
+      },
+    },
   },
   {
     id: 'dai-tam-long', img: '06',
@@ -143,6 +238,25 @@ export const BOOTHS = [
       web: 'www.daitamlong.com/en',
       photos: ['06'], coverY: 0,
     },
+    en: {
+      draft: true,
+      name: 'Dai Tam Long Manufacturing Trading and Service Co., Ltd',
+      product: 'Powder coating lines',
+      catalogue: {
+        name: 'Dai Tam Long Manufacturing Trading and Service Co., Ltd',
+        slogan: 'GOLD LINE',
+        about: 'Dai Tam Long is a leading company in the consulting, design, manufacture, supply and installation of powder coating lines in Vietnam, with the motto "Customer satisfaction is our success". The GOLD LINE brand has become a trusted partner of investors in Vietnam and abroad. Its production process meets international standards and applies ISO 9001:2015 and ISO 14001:2015.',
+        heading: 'Products and services',
+        points: [
+          'Consulting, design, manufacture and installation of powder and liquid electrostatic coating lines using American and European technology.',
+          'Supply of equipment and materials for electrostatic coating, and chemicals for treating metal surfaces before coating.',
+          'Mechanical fabrication and powder coating services.',
+          'Exclusive distributor of electrostatic coating equipment by Nordson (USA) and Total (South Korea).',
+          'Installation of purified water systems for domestic and industrial use, and industrial wastewater treatment systems.',
+        ],
+        address: 'OXI, Technical Department of Military Region 7, HL60B, Thống Nhất 1 Hamlet, Tân Thới Nhì Commune, Hóc Môn District, Ho Chi Minh City, Vietnam',
+      },
+    },
   },
   {
     id: 'ruthimex', img: '07',
@@ -160,6 +274,23 @@ export const BOOTHS = [
         'Ứng dụng: ô tô và xe máy, điện và điện tử, xây dựng và khai thác khoáng sản, ngành cấp thoát nước, silicone profiles, máy móc thiết bị.',
       ],
       photos: ['07', '07b', '07c'], coverY: 0.45,
+    },
+    en: {
+      draft: true,
+      name: 'RUTHIMEX',
+      product: 'Technical rubber products',
+      catalogue: {
+        name: 'RUTHIMEX',
+        about: 'RUTHIMEX products lead the market in quality.',
+        heading: 'Main product groups',
+        points: [
+          'Water supply and drainage, mining, construction.',
+          'Automotive, medical, food and drinking water.',
+          'Rubber gaskets for home appliances, vibration-damping rubber.',
+          'Insulating silicone, EVA foam, engineering plastics.',
+          'Applications: cars and motorcycles, electrical and electronics, construction and mining, water supply and drainage, silicone profiles, machinery and equipment.',
+        ],
+      },
     },
   },
   {
@@ -183,6 +314,24 @@ export const BOOTHS = [
       web: 'dppacrylic.com',
       photos: ['08'], coverY: 0.5,
     },
+    en: {
+      draft: true,
+      name: 'DPP Acrylic Fabrication Co., Ltd.',
+      product: 'Acrylic products',
+      catalogue: {
+        name: 'DPP Acrylic Fabrication Co., Ltd.',
+        slogan: 'Partner with confidence, enjoy the quality',
+        about: 'DPP Acrylic Solution, since 1990. International certification: SMETA (Sedex) and ISO 9001:2015.',
+        heading: 'Quality standards',
+        points: [
+          'Bonding: no triangular support strips, no leaks, strong joints, no bubbles, fully clear.',
+          'Polishing: precise dimensions, crystal-like sparkle, refined details.',
+          'Heat forming: precise dimensions, high clarity, solid structure, no bubbles, no distortion.',
+          'Detail machining: precise dimensions, strong joints, refined details, fully clear.',
+        ],
+        address: 'Showroom: 14-16 Street No. 12, T30 Residential Area, Bình Hưng, Bình Chánh, Ho Chi Minh City. Factory: Lot EB 30, Street No. 19, Hiệp Phước Industrial Park Phase 2, Hiệp Phước Commune, Nhà Bè District, Ho Chi Minh City.',
+      },
+    },
   },
   {
     id: 'truong-an', img: '09',
@@ -202,6 +351,24 @@ export const BOOTHS = [
       ],
       photos: ['09', '09b'],
     },
+    en: {
+      draft: true,
+      name: 'Truong An Import Export Commercial Joint Stock Company',
+      product: 'Strut channels, pipe hangers, threaded rods',
+      catalogue: {
+        name: 'Truong An Import Export Commercial Joint Stock Company',
+        slogan: 'TAG TANIMEXCO',
+        heading: 'Main products',
+        points: [
+          'Strut channels.',
+          'Pipe hangers.',
+          'Threaded rods.',
+          'U-bolts.',
+          'Clevis hangers.',
+          'Manufacturing capabilities: punching, CNC laser cutting, bending, galvanising, welding.',
+        ],
+      },
+    },
   },
   {
     id: 'vietlabel', img: '10',
@@ -215,6 +382,19 @@ export const BOOTHS = [
         'Giải pháp in tem nhãn.',
       ],
       photos: ['10', '10b'],
+    },
+    en: {
+      draft: true,
+      name: 'VIETLABEL Manufacturing & Trading Joint Stock Company',
+      product: 'Label printing',
+      catalogue: {
+        name: 'VIETLABEL Manufacturing & Trading Joint Stock Company',
+        slogan: 'Label solution for you',
+        heading: 'Products',
+        points: [
+          'Label printing solutions.',
+        ],
+      },
     },
   },
   {
@@ -238,6 +418,24 @@ export const BOOTHS = [
       web: 'www.catvanloi.com/en.html',
       photos: ['11', '11b'],
     },
+    en: {
+      draft: true,
+      name: 'Cat Van Loi Industrial Electrical Equipment Manufacturing Joint Stock Company',
+      product: 'Steel electrical conduits, mechanical and electrical (M&E) supplies',
+      catalogue: {
+        name: 'Cat Van Loi Industrial Electrical Equipment Manufacturing Joint Stock Company',
+        about: 'Cat Van Loi Joint Stock Company (CAT VAN LOI JSC) was founded in 2007 to manufacture steel electrical conduits, flexible metal conduits & fittings, and mechanical and electrical (M&E) supplies for buildings and industrial plants. The factory covers 15,000 m² with a capacity of more than 8,000 tonnes per year and is certified to the ISO 9001:2015 Quality Management System.',
+        heading: 'Products and capabilities',
+        points: [
+          'Steel electrical conduits.',
+          'Flexible metal conduits and fittings.',
+          'Complete mechanical and electrical (M&E) supplies for electrical contractors.',
+          'Made to the international standards ANSI, UL, JIS, BS, IEC and TCVN.',
+          'CVL® has been approved by more than 1,000 industrial plants and buildings over more than 15 years.',
+        ],
+        address: 'Head office: 47 Street No. 12, Cityland Park Hills Residential Area, Ward 10, Gò Vấp District, Ho Chi Minh City, Vietnam. Factory: Lot F1.2, Street No. 8, Ho Chi Minh City Automotive Mechanical Industrial Park, Hòa Phú Commune, Củ Chi District, Ho Chi Minh City, Vietnam.',
+      },
+    },
   },
   {
     id: 'dai-dung', img: '12',
@@ -258,6 +456,23 @@ export const BOOTHS = [
       email: 'marketing@daidung.vn',
       web: 'www.daidung.com/en/home-english/',
       photos: ['12', '12b'],
+    },
+    en: {
+      draft: true,
+      name: 'Dai Dung Metallic Manufacture Construction and Trade Corporation',
+      product: 'Steel structures and high-tech mechanical engineering',
+      catalogue: {
+        name: 'Dai Dung Metallic Manufacture Construction and Trade Corporation',
+        about: 'Dai Dung Group is a pioneering, high-value industrial construction partner in steel structure fabrication and mechanical solutions in Vietnam. It serves every key construction segment in both domestic and international markets, with 30 years of experience and more than 2,500 projects in over 50 countries.',
+        heading: 'Products and capabilities',
+        points: [
+          'Consulting, design, fabrication and erection of steel structures and heavy, high-tech mechanical products.',
+          '6 factory complexes on a total area of 100 ha, with a production capacity of 300,000 tonnes per year.',
+          'Typical works: oil and gas rigs, industrial facilities, stadiums, airports, bridges, power transmission towers.',
+          'One factory is certified LEED Gold v4.',
+        ],
+        address: '121–123 Bạch Đằng Street, Ward 2, Tân Bình District, Ho Chi Minh City, Vietnam',
+      },
     },
   },
   {
@@ -282,6 +497,25 @@ export const BOOTHS = [
       web: 'www.tanthanhcontainer.com/en',
       photos: ['13', '13b'],
     },
+    en: {
+      draft: true,
+      name: 'Tan Thanh Trading Mechanic Corporation',
+      product: 'Containers, semi-trailers, logistics',
+      catalogue: {
+        name: 'Tan Thanh Trading Mechanic Corporation',
+        slogan: 'Always leading in quality',
+        about: 'Founded in 1994, Tan Thanh is proud to be a leading Vietnamese brand in containers, semi-trailers and logistics services. Tan Thanh is proud to be a company whose products achieved Vietnam National Brand status in 2022.',
+        heading: 'Products and services',
+        points: [
+          'Container transport; container manufacturing and trading.',
+          'Trailers and semi-trailers.',
+          'Storage containers, office containers, refrigerated containers, container houses.',
+          'Rental of containers, trailers and semi-trailers.',
+          'Rental of tractor units and tractor trucks.',
+        ],
+        address: 'Quarter 4, Trường Sơn Street, Linh Trung Ward, Thủ Đức City, Ho Chi Minh City, Vietnam',
+      },
+    },
   },
   {
     id: 'dien-quang', img: '14',
@@ -303,6 +537,24 @@ export const BOOTHS = [
       email: 'info@dienquang.com',
       web: 'www.b2b.dienquang.com/?view=en',
       photos: ['14', '14b'],
+    },
+    en: {
+      draft: true,
+      name: 'Dien Quang Group Joint Stock Company',
+      product: 'Lighting, electrical equipment, smart products',
+      catalogue: {
+        name: 'Dien Quang Group Joint Stock Company',
+        about: 'Founded in 1973, Dien Quang is today a leading technology company providing products, services and solutions in lighting, electrical equipment and smart control. Its products are available in 63 provinces and cities across Vietnam and are exported to more than 30 countries and territories.',
+        heading: '5 product groups',
+        points: [
+          'Lighting.',
+          'Electrical equipment.',
+          'Home appliances.',
+          'Smart products.',
+          'Solar energy.',
+        ],
+        address: '121–123–125 Hàm Nghi Street, Nguyễn Thái Bình Ward, District 1, Ho Chi Minh City, Vietnam',
+      },
     },
   },
   {
@@ -327,6 +579,25 @@ export const BOOTHS = [
       web: 'www.daphaco.com/en/',
       photos: ['15', '15b'],
     },
+    en: {
+      draft: true,
+      name: 'DAPHACO',
+      product: 'DAPHACO and LION electric wires and cables',
+      catalogue: {
+        name: 'DAPHACO',
+        slogan: 'The DAPHACO & LION brands',
+        about: 'Founded in 1999, DAPHACO specialises in manufacturing electric wires and cables for the domestic market and for export. It is one of the leading professional manufacturers in Vietnam of electric cables under the DAPHACO and LION brands (100% pure copper), with a distribution network of more than 200 dealers.',
+        heading: 'Product range',
+        points: [
+          'Household electric wires.',
+          'Low-voltage power cables.',
+          'Flame-retardant cables, fire-resistant cables.',
+          'Service entrance cables, control cables.',
+          'Low-voltage aerial bundled cables, aluminium cables, bare conductors.',
+        ],
+        address: '15/15 Phan Văn Hớn Street, Quarter 5, Tân Thới Nhất Ward, District 12, Ho Chi Minh City, Vietnam',
+      },
+    },
   },
   {
     id: 'thien-nam', img: '16',
@@ -349,6 +620,24 @@ export const BOOTHS = [
       web: 'www.tne.vn/en/home.html',
       photos: ['16', '16b'],
     },
+    en: {
+      draft: true,
+      name: 'THIEN NAM ELEVATOR',
+      product: 'Passenger, home and freight elevators',
+      catalogue: {
+        name: 'THIEN NAM ELEVATOR',
+        about: 'Thien Nam Elevator was founded in 1994. After only a few years in operation, Thien Nam has continuously led the country in production scale, product quality and service development. The Đức Hòa factory (Long An) has a capacity of up to 1,000 elevators per year, and the network has more than 23 branches and representative offices nationwide.',
+        heading: 'Main product lines',
+        points: [
+          'Passenger elevators (PX Series, PE Series, apartment building elevators).',
+          'Bed lifts.',
+          'Home lifts.',
+          'Freight elevators.',
+          'Automobile elevators.',
+        ],
+        address: '1/8C Hoàng Việt Street, Ward 4, Tân Bình District, Ho Chi Minh City, Vietnam',
+      },
+    },
   },
   {
     id: 'duy-tan', img: '17',
@@ -369,6 +658,23 @@ export const BOOTHS = [
       email: 'info@duytan.com',
       web: 'www.duytan.com/en-us/default.aspx',
       photos: ['17', '17b'],
+    },
+    en: {
+      draft: true,
+      name: 'Duy Tan Plastics Manufacturing Corporation',
+      product: 'Household, industrial and packaging plastics',
+      catalogue: {
+        name: 'Duy Tan Plastics Manufacturing Corporation',
+        slogan: 'A member of SCGP',
+        about: 'Founded in 1987 in Ho Chi Minh City, Duy Tan Plastics Manufacturing Corporation is a complete provider of rigid plastic packaging solutions and high-quality plastic products for both household and industrial use. In 2021, Duy Tan became a member of SCG Packaging (SCGP), expanding its rigid plastic packaging business to more than 60 countries.',
+        heading: 'Product range',
+        points: [
+          'Household products: homeware, PET, Plaxury, Matsu, Plassy, furniture, children’s products.',
+          'Industrial products: pallets, industrial plastic crates, large baskets, plastic containers, tool racks, public waste bins.',
+          'Packaging: packaging for cosmetics, chemicals, food, pharmaceuticals and lubricants; caps and closures; PET preforms.',
+        ],
+        address: '298 Hồ Học Lãm Street, An Lạc Ward, Bình Tân District, Ho Chi Minh City, Vietnam',
+      },
     },
   },
   {
@@ -391,6 +697,24 @@ export const BOOTHS = [
       email: 'info@liksin.vn',
       web: 'www.liksin.vn',
       photos: ['18', '18b'],
+    },
+    en: {
+      draft: true,
+      name: 'LIKSIN',
+      product: 'Printing and packaging',
+      catalogue: {
+        name: 'LIKSIN',
+        about: 'LIKSIN is a team with a shared vision and mission: to provide complete printing and packaging solutions with high-quality products and the best service for customers. Founded in 1978 and with more than 40 years of experience, LIKSIN is a leading printing and packaging manufacturer in Vietnam.',
+        heading: 'Product range',
+        points: [
+          'Multi-layer flexible packaging (laminated packaging; 5–9 layer blown film packaging).',
+          'Paper packaging.',
+          'Labels.',
+          'Raw materials for the printing industry.',
+          'Serving food & beverage, seafood, agriculture, pharmaceuticals, agrochemicals, cosmetics and personal care.',
+        ],
+        address: '159 Kinh Dương Vương Street, Ward 12, District 6, Ho Chi Minh City, Vietnam',
+      },
     },
   },
   {

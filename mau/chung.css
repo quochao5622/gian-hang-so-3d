@@ -106,6 +106,14 @@ dialog::backdrop { background: #04081299; }
 #k-photos { display: grid; gap: 14px; }
 #k-photos img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 6px 20px #1b243826; }
 #k-close { position: sticky; bottom: 0; width: 100%; min-height: 50px; border-radius: 0; }
+
+/* Mã QR của gian */
+#qr { width: min(520px, calc(100vw - 24px)); padding: 30px 32px 24px; text-align: center; }
+#qr h2 { margin: 0 0 6px; font: 600 24px/1.35 var(--serif); text-wrap: balance; }
+#qr p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--soft); }
+#qr .notice { padding: 10px 14px; border-left: 2px solid var(--gold); background: #e3bd6b24; font-size: 14px; text-align: left; color: var(--ink); }
+#qr-code { width: min(100%, 48dvh); aspect-ratio: 1; margin: 16px auto; border: 1px solid var(--gold); border-radius: 4px; overflow: hidden; background: #fff; }
+#qr-code svg { display: block; width: 100%; height: 100%; }
 [hidden] { display: none !important; }
 
 @media (max-width: 760px) {

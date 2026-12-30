@@ -32,7 +32,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <img id="logo" alt="">
         <h2 id="name"></h2>
         <p id="product"></p>
-        <p id="vi-only" class="notice" data-t="viOnly"></p>
+        <p id="note" class="notice"></p>
         <button class="primary" id="open-catalogue" data-t="openCatalogue" autofocus></button>
         <div id="contacts">
           <a id="c-call"><span data-t="call"></span><b></b></a>
@@ -49,7 +49,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <div class="book">
       <section class="leaf">
         <img id="k-logo" alt=""><h2 id="k-name"></h2><p id="k-slogan"></p>
-        <p id="k-vi-only" class="notice" data-t="viOnly"></p>
+        <p id="k-note" class="notice"></p>
         <div id="k-intro"><h3 data-t="about"></h3><p id="k-about"></p></div>
         <h3 id="k-heading"></h3><ul id="k-points"></ul>
         <div id="k-contact"><h3 data-t="contact"></h3><p id="k-address"></p><p><a id="k-phone"></a></p><p><a id="k-email"></a></p><p><a id="k-web" target="_blank" rel="noopener"></a></p></div>
@@ -57,9 +57,16 @@ document.body.insertAdjacentHTML('beforeend', `
       <section class="leaf"><h3 data-t="photos"></h3><div id="k-photos"></div></section>
     </div>
     <button id="k-close" class="primary" data-t="closeCatalogue" autofocus></button>
+  </dialog>
+  <dialog id="qr" aria-labelledby="qr-name">
+    <h2 id="qr-name"></h2>
+    <p data-t="scan"></p>
+    <div id="qr-code" role="img"></div>
+    <p id="qr-local" class="notice" data-t="onlyHere"></p>
+    <div class="row"><button class="primary" id="qr-copy" autofocus></button><button id="qr-close" data-t="close"></button></div>
   </dialog>`);
 
-export const dialog = $('dialog'), catalogue = $('catalogue');
+export const dialog = $('dialog'), catalogue = $('catalogue'), qr = $('qr');
 // go: khách chọn một gian trong danh sách. step: khách chuyển gian khi hộp chi tiết đang mở. current: gian đang xem.
 export const ui = { go: showBooth, step: () => {}, current: 0 };
 
@@ -95,19 +102,40 @@ export function shareLink(i) {
   if (lang === 'en') url.searchParams.set('lang', 'en');
   return url.href;
 }
+// Mã QR lớn để người xem quét từ màn hình trình chiếu.
+const canSend = navigator.share && matchMedia('(pointer: coarse)').matches;
+async function showQR() {
+  const { qrcode } = await import('../dist/qr/qrcode.js');
+  const b = local(BOOTHS[ui.current]), code = qrcode(0, 'M');
+  code.addData(shareLink(ui.current));
+  code.make();
+  $('qr-code').innerHTML = code.createSvgTag({ scalable: true, cellSize: 2, margin: 8 });
+  $('qr-code').setAttribute('aria-label', t('qrOf', b.name));
+  $('qr-name').textContent = b.name;
+  $('qr-name').lang = contentLang(BOOTHS[ui.current]);
+  $('qr-local').hidden = !/^(localhost|127\.|\[::1\])/.test(location.hostname);
+  word($('qr-copy'), canSend ? 'send' : 'copy');
+  if (!qr.open) qr.showModal();
+}
 async function share() {
   const url = shareLink(ui.current), title = local(BOOTHS[ui.current]).name;
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+  if (canSend) {
     try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   try {
     await navigator.clipboard.writeText(url);
-    word($('share'), 'copied');
-    setTimeout(() => word($('share'), 'share'), 2500);
+    word($('qr-copy'), 'copied');
+    setTimeout(() => word($('qr-copy'), canSend ? 'send' : 'copy'), 2500);
   } catch { prompt(t('copyThis'), url); } // trang không chạy https thì trình duyệt không cho tự sao chép
 }
 
 // ---------- Hộp chi tiết và catalogue ----------
+// Ghi chú khi đọc tiếng Anh: chưa có bản dịch, hoặc bản dịch chưa được doanh nghiệp duyệt.
+function note(element, translated, draft) {
+  const key = lang === 'vi' ? '' : !translated ? 'viOnly' : draft ? 'draft' : '';
+  element.hidden = !key;
+  if (key) word(element, key);
+}
 export function showBooth(i) {
   ui.current = i;
   const b = local(BOOTHS[i]), c = b.catalogue, to = contacts(c);
@@ -118,13 +146,12 @@ export function showBooth(i) {
   $('product').textContent = b.product;
   $('name').lang = $('product').lang = contentLang(BOOTHS[i]);
   $('logo').src = logo(i);
-  $('vi-only').hidden = contentLang(BOOTHS[i]) === lang;
+  note($('note'), BOOTHS[i].en, BOOTHS[i].en?.draft);
   $('open-catalogue').hidden = $('share').hidden = !c;
   fill($('c-call'), to.call, c?.phone?.split(',')[0]); // chỉ hiện số sẽ gọi, catalogue mới ghi đủ
   fill($('c-email'), to.email, c?.email);
   fill($('c-web'), to.web, c?.web && site(c.web));
   $('contacts').hidden = !to.call && !to.email && !to.web;
-  word($('share'), 'share');
   if (!dialog.open) dialog.showModal();
 }
 let opened = 0;
@@ -138,7 +165,7 @@ export function showCatalogue(i) {
   }
   $('k-points').lang = inEnglish.points ? lang : 'vi';
   $('k-logo').src = logo(i);
-  $('k-vi-only').hidden = lang === 'vi' || !!BOOTHS[i].en?.catalogue;
+  note($('k-note'), BOOTHS[i].en?.catalogue, BOOTHS[i].en?.draft);
   $('k-slogan').hidden = !c.slogan;
   $('k-intro').hidden = !c.about;
   $('k-points').replaceChildren(...c.points.map(p => Object.assign(document.createElement('li'), { textContent: p })));
@@ -184,6 +211,7 @@ function renderTexts() {
   if (hinted.length) $('hint').textContent = t(...hinted);
   if (dialog.open) showBooth(ui.current);
   if (catalogue.open) showCatalogue(opened);
+  if (qr.open) showQR();
 }
 onLang(renderTexts);
 document.documentElement.lang = lang;
@@ -191,7 +219,10 @@ translate();
 renderTexts();
 $('toggle').onclick = () => toggleList($('list').hidden);
 $('close').onclick = () => dialog.close();
-$('share').onclick = share;
+$('share').onclick = showQR;
+$('qr-copy').onclick = share;
+$('qr-close').onclick = () => qr.close();
+qr.onclick = e => { if (e.target === qr) qr.close(); };
 $('open-catalogue').onclick = () => showCatalogue(ui.current);
 $('k-close').onclick = () => catalogue.close();
 catalogue.onclick = e => { if (e.target === catalogue) catalogue.close(); };

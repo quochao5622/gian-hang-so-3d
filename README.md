@@ -15,7 +15,7 @@ Rồi vào http://localhost:8000. Trang không cần mạng ngoài.
 Tuỳ chọn thêm vào địa chỉ, ghép bằng dấu `&` (ví dụ `/?dong&muc=cao`):
 
 - `?gian=hong-ky`: mở thẳng một gian. Tên gian là `id` trong `mau/doanh-nghiep.js`.
-- `?lang=en`: giao diện tiếng Anh.
+- `?lang=en`: mở bằng tiếng Anh. Mặc định là tiếng Việt, khách đổi bằng nút trên thanh trên cùng.
 - `?vao`: bỏ qua màn mở đầu.
 - `?dong`: luôn có đèn bật dần và camera lướt, kể cả khi máy tắt chuyển động (Remote Desktop thường tắt).
 - `?muc=cao` hoặc `?muc=nhe`: ép mức đồ họa. Mặc định trang tự chọn, và tự hạ mức nếu máy chạy dưới khoảng 25 hình/giây.
@@ -26,7 +26,9 @@ Mở trực tiếp trên máy trình chiếu, không qua Remote Desktop, để c
 
 ## Cập nhật nội dung doanh nghiệp
 
-Sửa `mau/doanh-nghiep.js`, hướng dẫn nằm ở đầu file. Nội dung tiếng Anh chỉ thêm sau khi doanh nghiệp duyệt; mục nào chưa có thì trang hiện tiếng Việt.
+Sửa `mau/doanh-nghiep.js`, hướng dẫn nằm ở đầu file. Sửa tiếng Việt thì sửa luôn mục `en` của gian đó. `draft: true` là bản dịch chưa được doanh nghiệp duyệt, trang ghi chú cho khách biết; duyệt xong thì xoá dòng này.
+
+Nút "Chia sẻ gian này" trong hộp chi tiết hiện mã QR lớn để người xem quét từ màn hình.
 
 ## Thẻ QR để quầy
 
